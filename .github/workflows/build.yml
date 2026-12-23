@@ -34,7 +34,7 @@ jobs:
           mkdir -p project/app/src/main/java/com/example/aibrowser
           cat > project/app/src/main/java/com/example/aibrowser/MainActivity.java <<'JAVA_EOF'
           /*
-          AI Browser: всё приложение в одном файле.
+          AP AI: всё приложение в одном файле.
 
           Свой браузер с вкладками, память и заметки ИИ, шаг раз в 15 минут, экран не гаснет.
 
@@ -51,7 +51,7 @@ jobs:
               package="com.example.aibrowser">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
-                  android:label="AI Browser"
+                  android:label="AP AI"
                   android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
                   android:usesCleartextTraffic="true"
                   android:enableOnBackInvokedCallback="false">
@@ -972,7 +972,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
-                  android:label="AI Browser"
+                  android:label="AP AI"
                   android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
                   android:usesCleartextTraffic="true"
                   android:enableOnBackInvokedCallback="false">
@@ -996,7 +996,7 @@ jobs:
           if [ ! -f debug.keystore ]; then
             keytool -genkeypair -keystore debug.keystore -storetype pkcs12 \
               -storepass android -keypass android -alias androiddebugkey \
-              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AI Browser"
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AP AI"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -f debug.keystore
@@ -1014,7 +1014,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp project/app/build/outputs/apk/debug/app-debug.apk AIBrowser.apk
-          gh release create "apk-${{ github.run_number }}.${{ github.run_attempt }}" AIBrowser.apk \
-            --title "AI Browser, сборка ${{ github.run_number }}" \
-            --notes "Скачай AIBrowser.apk и установи на телефон."
+          cp project/app/build/outputs/apk/debug/app-debug.apk "AP AI.apk"
+          gh release create "apk-${{ github.run_number }}.${{ github.run_attempt }}" "AP AI.apk" \
+            --title "AP AI, сборка ${{ github.run_number }}" \
+            --notes "Скачай AP AI.apk и установи на телефон."
